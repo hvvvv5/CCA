@@ -1,0 +1,6 @@
+package com.cca.coach;
+import android.app.Activity;import android.os.Bundle;import android.content.Intent;import android.net.Uri;import android.provider.Settings;import android.widget.*;import android.graphics.Color;
+public class MainActivity extends Activity {
+ @Override public void onCreate(Bundle b){super.onCreate(b); LinearLayout l=new LinearLayout(this);l.setOrientation(1);l.setPadding(32,40,32,32);l.setBackgroundColor(Color.rgb(18,24,22));setContentView(l);
+ TextView t=new TextView(this);t.setText("CCA ♞\nChess Coach Assistant\n\nمدرب الشطرنج — تدريب الروبوتات ومراجعة المباريات\nOffline • Manual board • No screen capture");t.setTextColor(Color.WHITE);t.setTextSize(23);l.addView(t); Button start=new Button(this);start.setText("تشغيل الزر العائم / Start");l.addView(start);start.setOnClickListener(v->{if(!Settings.canDrawOverlays(this)){startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName())));return;}startForegroundService(new Intent(this,CoachService.class));moveTaskToBack(true);});Button stop=new Button(this);stop.setText("إيقاف / Stop");l.addView(stop);stop.setOnClickListener(v->stopService(new Intent(this,CoachService.class))); }
+}
