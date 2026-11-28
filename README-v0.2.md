@@ -1,0 +1,2 @@
+# CCA 0.2.0
+Five UI themes, six board styles, movable circular overlay, offline engine-based coaching, last-move comparison, local archive, PGN and JSON export/import. Local coach is rule-based and does not use a general-purpose LLM. Archive limited to 250 games. Engine ratings approximate. Intended for bot practice and completed-game review. Device testing required. Brand assets are resized copies of user-provided artwork.
