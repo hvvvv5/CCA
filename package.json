@@ -1,1 +1,14 @@
-{"private":true,"scripts":{"build":"esbuild web/main.js --bundle --outfile=app/src/main/assets/main.js --target=chrome90"},"dependencies":{"chess.js":"1.4.0"},"devDependencies":{"esbuild":"0.25.0"}}
+{
+  "private": true,
+  "scripts": {
+    "build": "esbuild web/main.js --bundle --outfile=app/src/main/assets/main.js --target=chrome90",
+    "test": "node tests/ui.cjs"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "jsdom": "26.1.0"
+  }
+}
